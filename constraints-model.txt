@@ -1,0 +1,10 @@
+# Versi model dari Colab; Python 3.13.16
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+joblib==1.6.0
+pyarrow==23.0.1
+# Runtime dependency referenced by the Colab snapshot (not recorded in its original manifest).
+dill==0.4.1

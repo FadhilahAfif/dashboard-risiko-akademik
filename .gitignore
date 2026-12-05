@@ -1,0 +1,12 @@
+.venv/
+.venv-dashboard/
+__pycache__/
+*.pyc
+artifacts/
+tmp/
+dashboard_bundle_*/
+*.zip
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml

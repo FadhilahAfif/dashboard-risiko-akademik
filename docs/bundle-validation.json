@@ -1,0 +1,47 @@
+{
+  "bundle_id": "20261205T022241Z-c36dfd57-windows",
+  "source_bundle_id": "20261205T022241Z-c36dfd57",
+  "status": "passed",
+  "local_python": "3.13.14",
+  "training_python": "3.13.16",
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "pyarrow": "23.0.1",
+    "dill": "0.4.1"
+  },
+  "counts": {
+    "gold_students": 32593,
+    "weekly_activity": 321131,
+    "uci_students": 4424,
+    "helpdesk_categories": 5,
+    "model_metrics": 6,
+    "fairness_summary": 8,
+    "fairness_groups": 36,
+    "feature_importance": 22,
+    "prediction_reference": 8149
+  },
+  "data_checks": {
+    "duplicate_academic_keys": 0,
+    "reference_identity_mismatches": 0,
+    "reference_feature_mismatches": 0
+  },
+  "academic_risk_count": 17208,
+  "unique_students": 28785,
+  "local_model_checks": {
+    "n_checked": 8149,
+    "n_class_mismatches": 0,
+    "max_abs_score_error": 2.9802322387695312e-08
+  },
+  "holdout_a_metrics_recomputed": {
+    "roc_auc": 0.9096423496268291,
+    "recall": 0.791724779172478,
+    "precision": 0.8726620548296182,
+    "f1": 0.8302254722730043
+  },
+  "holdout_a_fairness_recomputed": true
+}
