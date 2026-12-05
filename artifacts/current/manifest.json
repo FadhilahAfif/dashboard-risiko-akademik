@@ -50,7 +50,7 @@
     "Early withdrawals have not been excluded from the cohort",
     "Scores are not demonstrated to be calibrated probabilities"
   ],
-  "bundle_id": "20261205T022241Z-c36dfd57-windows",
+  "bundle_id": "20261205T022241Z-c36dfd57-portable-v1",
   "schema_version": 1,
   "exported_at": "2026-12-05T02:22:42.406418+00:00",
   "model_id": "xgboost_holdout_a",
@@ -268,14 +268,17 @@
       ],
       "format": "parquet"
     },
-    "models/model_pipeline.joblib": {
-      "sha256": "5210b863df767300844f39fd0fb5ce87dba3b04c458f128f784a43de7504c5e6",
-      "size_bytes": 720626,
-      "model_id": "xgboost_holdout_a"
-    },
     "models/feature_schema.json": {
       "sha256": "62672ca8d74cad29ce2437956f0fb9e0febc295ddef3ac6da6867ed1092c920a",
       "size_bytes": 2205
+    },
+    "models/preprocessor.joblib": {
+      "sha256": "b4e758ff8d720f2b1213744169b67cdba106a09a5d2f948a1029d28cf608c81e",
+      "size_bytes": 4012
+    },
+    "models/xgboost.ubj": {
+      "sha256": "947674d1e7fec8a29014c5ec7123083857c9071222a707655574064726319d2e",
+      "size_bytes": 707647
     }
   },
   "data_checks": {
@@ -295,5 +298,7 @@
   "runtime_extra_dependencies": {
     "dill": "0.4.1"
   },
-  "adaptation": "Recovered native UBJSON Model from XGBoost snapshot; reserialized pipeline on Windows; no retraining"
+  "adaptation": "Native XGBClassifier UBJSON + fitted sklearn preprocessing; no retraining",
+  "parent_bundle_id": "20261205T022241Z-c36dfd57-windows",
+  "inference_format": "xgboost-ubjson-v1"
 }

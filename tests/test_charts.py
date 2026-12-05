@@ -35,7 +35,7 @@ class ChartTests(unittest.TestCase):
     def test_risk_axis_uses_full_percentage_and_hover_denominator(self):
         fig = risk_chart(pd.DataFrame({"code_module": ["AAA"], "n_records": [100],
                                       "n_at_risk": [30], "pct_at_risk": [30.]}))
-        self.assertEqual(tuple(fig.layout.yaxis.range), (0, 100))
+        self.assertEqual(tuple(fig.layout.xaxis.range), (0, 100))
         self.assertIn("customdata", fig.data[0].hovertemplate)
 
     def test_missing_eod_remains_missing_and_threshold_is_visible(self):

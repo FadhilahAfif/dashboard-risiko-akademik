@@ -52,7 +52,11 @@ def oulad_filters(gold, manifest):
 
 
 def plot(figure, key):
-    st.plotly_chart(figure, width="stretch", key=key, config={"displaylogo": False})
+    with st.container(border=True):
+        st.markdown(f"**{figure.layout.title.text}**")
+        has_legend = figure.layout.showlegend is not False and len(figure.data) > 1
+        figure.update_layout(title=None, margin_t=55 if has_legend else 25)
+        st.plotly_chart(figure, width="stretch", key=key, config={"displaylogo": False, "responsive": True})
 
 
 def source_details(manifest, gold=None):

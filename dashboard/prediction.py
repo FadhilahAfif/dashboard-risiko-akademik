@@ -5,6 +5,8 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
+from sklearn.pipeline import Pipeline
+from xgboost import XGBClassifier
 
 from dashboard.data import BundleError, FEATURES, NUMERIC, CATEGORICAL, artifact_path, read_manifest, load_feature_schema
 
@@ -59,13 +61,24 @@ def validate_features(values: dict, schema: dict) -> pd.DataFrame:
 @st.cache_resource(show_spinner=False)
 def load_model(bundle_dir: Path, bundle_id: str):
     manifest = read_manifest(bundle_dir)
-    path = artifact_path(bundle_dir, "models/model_pipeline.joblib", bundle_id)
     expected = {**manifest.get("training_versions", {}), **manifest.get("runtime_extra_dependencies", {})}
     try:
         for name, expected_version in expected.items():
             if version(name) != expected_version:
                 raise BundleError(f"Versi {name} tidak sesuai model. Gunakan .venv-dashboard dan constraints-model.txt.")
-        model = joblib.load(path)
+        model_format = manifest.get("inference_format", "legacy-joblib")
+        if model_format == "xgboost-ubjson-v1":
+            prep_path = artifact_path(bundle_dir, "models/preprocessor.joblib", bundle_id)
+            native_path = artifact_path(bundle_dir, "models/xgboost.ubj", bundle_id)
+            preprocessor = joblib.load(prep_path)
+            classifier = XGBClassifier()
+            classifier.load_model(native_path)
+            classifier.set_params(n_jobs=1, device="cpu")
+            model = Pipeline(preprocessor.steps + [("clf", classifier)])
+        elif model_format == "legacy-joblib":
+            model = joblib.load(artifact_path(bundle_dir, "models/model_pipeline.joblib", bundle_id))
+        else:
+            raise BundleError("Format model tidak didukung. Pulihkan paket deployment yang lengkap.")
         schema = load_feature_schema(bundle_dir, bundle_id)
         if set(model.classes_) != {0, 1} or list(model.feature_names_in_) != schema["feature_order"]:
             raise BundleError("Model tidak sesuai skema fitur atau kelas.")
@@ -73,7 +86,7 @@ def load_model(bundle_dir: Path, bundle_id: str):
     except BundleError:
         raise
     except Exception as exc:
-        raise BundleError(f"Model belum dapat dimuat. Gunakan paket Windows yang terverifikasi. ({exc})") from exc
+        raise BundleError(f"Model belum dapat dimuat. Periksa paket deployment dan versi dependensi. ({exc})") from exc
 
 
 def predict_student(model, features):
