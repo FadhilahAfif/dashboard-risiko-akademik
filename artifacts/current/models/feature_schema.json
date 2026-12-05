@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "feature_order": [
+    "num_of_prev_attempts",
+    "studied_credits",
+    "date_registration",
+    "mid_total_clicks",
+    "mid_active_days",
+    "mid_unique_resources",
+    "mid_avg_click_per_event",
+    "mid_avg_score",
+    "mid_submitted_count",
+    "mid_avg_submit_delay",
+    "code_module",
+    "highest_education"
+  ],
+  "numeric_features": [
+    "num_of_prev_attempts",
+    "studied_credits",
+    "date_registration",
+    "mid_total_clicks",
+    "mid_active_days",
+    "mid_unique_resources",
+    "mid_avg_click_per_event",
+    "mid_avg_score",
+    "mid_submitted_count",
+    "mid_avg_submit_delay"
+  ],
+  "categorical_features": [
+    "code_module",
+    "highest_education"
+  ],
+  "categories": {
+    "code_module": [
+      "AAA",
+      "BBB",
+      "CCC",
+      "DDD",
+      "EEE",
+      "FFF",
+      "GGG"
+    ],
+    "highest_education": [
+      "A Level or Equivalent",
+      "HE Qualification",
+      "Lower Than A Level",
+      "No Formal quals",
+      "Post Graduate Qualification"
+    ]
+  },
+  "cutoff_day": 90,
+  "min_vle_day": -25,
+  "max_calendar_active_days": 116,
+  "class_labels": {
+    "0": "Pass/Distinction",
+    "1": "Fail/Withdrawn"
+  },
+  "sentinels": {
+    "mid_avg_score": -1
+  },
+  "integer_features": [
+    "num_of_prev_attempts",
+    "studied_credits",
+    "date_registration",
+    "mid_total_clicks",
+    "mid_active_days",
+    "mid_unique_resources",
+    "mid_submitted_count"
+  ],
+  "training_ranges": {
+    "num_of_prev_attempts": {
+      "min": 0.0,
+      "max": 6.0
+    },
+    "studied_credits": {
+      "min": 30.0,
+      "max": 655.0
+    },
+    "date_registration": {
+      "min": -322.0,
+      "max": 167.0
+    },
+    "mid_total_clicks": {
+      "min": 0.0,
+      "max": 10189.0
+    },
+    "mid_active_days": {
+      "min": 0.0,
+      "max": 115.0
+    },
+    "mid_unique_resources": {
+      "min": 0.0,
+      "max": 313.0
+    },
+    "mid_avg_click_per_event": {
+      "min": 0.0,
+      "max": 40.9060773480663
+    },
+    "mid_avg_score": {
+      "min": -1.0,
+      "max": 100.0
+    },
+    "mid_submitted_count": {
+      "min": 0.0,
+      "max": 12.0
+    },
+    "mid_avg_submit_delay": {
+      "min": -236.0,
+      "max": 61.0
+    }
+  }
+}

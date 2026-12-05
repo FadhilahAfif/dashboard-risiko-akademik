@@ -34,7 +34,7 @@ models/feature_schema.json
 
 Pipeline sudah mencakup preprocessing dan XGBoost Test A. Manifest menyimpan waktu ekspor, sumber, ukuran tabel, checksum, versi paket, dan hasil pemeriksaan model. Data tiga sumber tetap terpisah. Reference memakai identitas uji yang sama dengan split pelatihan dan label kelas positif Fail/Withdrawn.
 
-Untuk menjalankan dashboard, letakkan isi ZIP langsung di `artifacts/current/`. File `manifest.json`, folder `data/`, dan folder `models/` harus berada di dalam `current/`, tanpa satu lapisan folder bundle tambahan. Ikuti petunjuk adaptasi Windows pada [README proyek](../README.md) jika diperlukan.
+Repo sudah menyertakan paket siap pakai, sehingga notebook tidak perlu dijalankan untuk membuka dashboard. Jika mengganti paket dengan hasil run baru, letakkan isi ZIP langsung di `artifacts/current/`. File `manifest.json`, folder `data/`, dan folder `models/` harus berada di dalam `current/`, tanpa satu lapisan folder bundle tambahan. Ikuti petunjuk adaptasi Windows pada [README proyek](../README.md) jika diperlukan.
 
 Grafik jurnal tetap tersimpan terpisah pada `/content/project_bigdata/grafik_jurnal_300dpi.zip`; file tersebut hanya berisi gambar, sehingga bukan pengganti ZIP dashboard. Jika diperlukan, unduh melalui panel Files Colab.
 

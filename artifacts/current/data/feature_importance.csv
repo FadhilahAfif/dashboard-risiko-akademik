@@ -1,0 +1,23 @@
+model_id,feature_name,importance
+xgboost_holdout_a,num__num_of_prev_attempts,0.024678623
+xgboost_holdout_a,num__studied_credits,0.013801515
+xgboost_holdout_a,num__date_registration,0.010104735
+xgboost_holdout_a,num__mid_total_clicks,0.012603978
+xgboost_holdout_a,num__mid_active_days,0.024783252
+xgboost_holdout_a,num__mid_unique_resources,0.013507287
+xgboost_holdout_a,num__mid_avg_click_per_event,0.01083669
+xgboost_holdout_a,num__mid_avg_score,0.2566165
+xgboost_holdout_a,num__mid_submitted_count,0.13155346
+xgboost_holdout_a,num__mid_avg_submit_delay,0.025817387
+xgboost_holdout_a,cat__code_module_AAA,0.065523565
+xgboost_holdout_a,cat__code_module_BBB,0.039857887
+xgboost_holdout_a,cat__code_module_CCC,0.022255495
+xgboost_holdout_a,cat__code_module_DDD,0.045329325
+xgboost_holdout_a,cat__code_module_EEE,0.0117856795
+xgboost_holdout_a,cat__code_module_FFF,0.060515203
+xgboost_holdout_a,cat__code_module_GGG,0.16366406
+xgboost_holdout_a,cat__highest_education_A Level or Equivalent,0.0091433665
+xgboost_holdout_a,cat__highest_education_HE Qualification,0.0090778405
+xgboost_holdout_a,cat__highest_education_Lower Than A Level,0.035102345
+xgboost_holdout_a,cat__highest_education_No Formal quals,0.00925916
+xgboost_holdout_a,cat__highest_education_Post Graduate Qualification,0.0041826754

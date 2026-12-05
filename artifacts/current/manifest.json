@@ -1,0 +1,299 @@
+{
+  "source_notebook": "https://colab.research.google.com/drive/1MDy5iXbdNHWdp5IG1_r0YfyiRhd00-5e",
+  "source_snapshot_modified_at": "2026-12-04T10:09:11.049Z",
+  "sources": {
+    "oulad": "https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset",
+    "uci": "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success",
+    "helpdesk": "https://huggingface.co/datasets/alaminxpro/university-students-complaints"
+  },
+  "evaluation_scenarios": {
+    "holdout_a": "Stratified 75/25; per academic record",
+    "temporal_b": "Train non-2014J; test 2014J"
+  },
+  "periods": [
+    "2013B",
+    "2013J",
+    "2014B",
+    "2014J"
+  ],
+  "source_counts": {
+    "lms_raw": 10655280,
+    "lms_clean": 9868110,
+    "academic_raw": 32593,
+    "assessments_raw": 173912,
+    "uci": 4424,
+    "helpdesk_train": 273,
+    "json_sample": 200000
+  },
+  "quality": {
+    "missing_imd": 1111,
+    "missing_score": 173,
+    "duplicate_lms_rows": 787170,
+    "min_vle_day": -25,
+    "max_vle_day": 269
+  },
+  "profiling_5v": {
+    "volume": "See source_counts; JSON is a derivative sample, not extra independent LMS records",
+    "velocity": "Daily historical logs, processed in weekly batches",
+    "variety": [
+      "CSV/Parquet",
+      "nested JSONL",
+      "complaint text"
+    ],
+    "veracity": "Missing values, duplicates, and cleaning counts are recorded in quality/source_counts",
+    "value": "Historical academic risk analysis and subgroup recall audit"
+  },
+  "limitations": [
+    "Different populations across sources",
+    "Historical data, not campus operational records",
+    "Holdout split is per academic record, not disjoint unique students",
+    "Early withdrawals have not been excluded from the cohort",
+    "Scores are not demonstrated to be calibrated probabilities"
+  ],
+  "bundle_id": "20261205T022241Z-c36dfd57-windows",
+  "schema_version": 1,
+  "exported_at": "2026-12-05T02:22:42.406418+00:00",
+  "model_id": "xgboost_holdout_a",
+  "cutoff_day": 90,
+  "random_state": 42,
+  "python_version": "3.13.16",
+  "training_versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "pyarrow": "23.0.1"
+  },
+  "counts": {
+    "gold_students": 32593,
+    "weekly_activity": 321131,
+    "uci_students": 4424,
+    "helpdesk_categories": 5,
+    "model_metrics": 6,
+    "fairness_summary": 8,
+    "fairness_groups": 36,
+    "feature_importance": 22,
+    "prediction_reference": 8149
+  },
+  "artifacts": {
+    "data/gold_students.parquet": {
+      "sha256": "0adee46ce756b450ade5ddf8931f84ae5e2ef9a972e8b7e8c3c5d4abd9d8e70b",
+      "size_bytes": 1709077,
+      "rows": 32593,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_student",
+        "jenis_kelamin",
+        "region",
+        "highest_education",
+        "tingkat_kemiskinan_wilayah",
+        "kelompok_usia",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "disability",
+        "final_result",
+        "kelompok_pembanding",
+        "nim_siakad",
+        "lms_username",
+        "payment_reg_id",
+        "date_registration",
+        "mid_total_clicks",
+        "mid_active_days",
+        "mid_unique_resources",
+        "mid_avg_click_per_event",
+        "mid_avg_score",
+        "mid_submitted_count",
+        "mid_avg_submit_delay",
+        "has_lms_activity",
+        "at_risk",
+        "record_key"
+      ],
+      "format": "parquet"
+    },
+    "data/weekly_activity.parquet": {
+      "sha256": "63232cee358e4e695a503892c695116fc96bc9833912adaabf334afe1371e43e",
+      "size_bytes": 1190429,
+      "rows": 321131,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_student",
+        "week",
+        "final_result",
+        "total_clicks",
+        "record_key"
+      ],
+      "format": "parquet"
+    },
+    "data/uci_students.parquet": {
+      "sha256": "a68f50684f5c0a748bbb1691bfa27eee63ff74c5d18b20d737bb6d75c728136a",
+      "size_bytes": 118106,
+      "rows": 4424,
+      "columns": [
+        "Marital status",
+        "Application mode",
+        "Application order",
+        "Course",
+        "Daytime/evening attendance",
+        "Previous qualification",
+        "Previous qualification (grade)",
+        "Nacionality",
+        "Mother's qualification",
+        "Father's qualification",
+        "Mother's occupation",
+        "Father's occupation",
+        "Admission grade",
+        "Displaced",
+        "Educational special needs",
+        "Debtor",
+        "Tuition fees up to date",
+        "Gender",
+        "Scholarship holder",
+        "Age at enrollment",
+        "International",
+        "Curricular units 1st sem (credited)",
+        "Curricular units 1st sem (enrolled)",
+        "Curricular units 1st sem (evaluations)",
+        "Curricular units 1st sem (approved)",
+        "Curricular units 1st sem (grade)",
+        "Curricular units 1st sem (without evaluations)",
+        "Curricular units 2nd sem (credited)",
+        "Curricular units 2nd sem (enrolled)",
+        "Curricular units 2nd sem (evaluations)",
+        "Curricular units 2nd sem (approved)",
+        "Curricular units 2nd sem (grade)",
+        "Curricular units 2nd sem (without evaluations)",
+        "Unemployment rate",
+        "Inflation rate",
+        "GDP",
+        "Target"
+      ],
+      "format": "parquet"
+    },
+    "data/helpdesk_categories.csv": {
+      "sha256": "b335094a5df4dc31630ab37d9706e6a97fd448f5edb4853a8b2026a525dea71b",
+      "size_bytes": 88,
+      "rows": 5,
+      "columns": [
+        "category",
+        "count"
+      ],
+      "format": "csv"
+    },
+    "data/model_metrics.csv": {
+      "sha256": "623766961f892ff08a727c7263b1e2f5e4f1aa2ad1918925e07e5a1b085d33a1",
+      "size_bytes": 715,
+      "rows": 6,
+      "columns": [
+        "scenario_id",
+        "model_name",
+        "roc_auc",
+        "recall",
+        "precision",
+        "f1",
+        "n_train",
+        "n_test"
+      ],
+      "format": "csv"
+    },
+    "data/fairness_summary.csv": {
+      "sha256": "a83ea16b9ff6e16a726c8f7846f718c86d39fa47ed68135df01a445e1dfa5aec",
+      "size_bytes": 848,
+      "rows": 8,
+      "columns": [
+        "scenario_id",
+        "model_name",
+        "attribute",
+        "tpr_max",
+        "tpr_min",
+        "eod",
+        "eligible_groups"
+      ],
+      "format": "csv"
+    },
+    "data/fairness_groups.csv": {
+      "sha256": "343bfd27b0b46c0a6f8072b3c004dc0b472707ff79705b7d85449b8803dd2bfc",
+      "size_bytes": 3071,
+      "rows": 36,
+      "columns": [
+        "scenario_id",
+        "model_name",
+        "attribute",
+        "subgroup",
+        "n_total",
+        "n_positive",
+        "tp",
+        "tpr",
+        "eligible"
+      ],
+      "format": "csv"
+    },
+    "data/feature_importance.csv": {
+      "sha256": "5e46468ca0a1c97b23f2c6319161b5afe9de7b34dc2d7e3227f97b1b92b1e590",
+      "size_bytes": 1293,
+      "rows": 22,
+      "columns": [
+        "model_id",
+        "feature_name",
+        "importance"
+      ],
+      "format": "csv"
+    },
+    "data/prediction_reference.parquet": {
+      "sha256": "0d4aa53bf8470f7d4112af9decd77f058f260df3734b17520b6e18f8f01f15ec",
+      "size_bytes": 335277,
+      "rows": 8149,
+      "columns": [
+        "record_key",
+        "id_student",
+        "code_presentation",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "date_registration",
+        "mid_total_clicks",
+        "mid_active_days",
+        "mid_unique_resources",
+        "mid_avg_click_per_event",
+        "mid_avg_score",
+        "mid_submitted_count",
+        "mid_avg_submit_delay",
+        "code_module",
+        "highest_education",
+        "y_true",
+        "y_pred",
+        "risk_score"
+      ],
+      "format": "parquet"
+    },
+    "models/model_pipeline.joblib": {
+      "sha256": "5210b863df767300844f39fd0fb5ce87dba3b04c458f128f784a43de7504c5e6",
+      "size_bytes": 720626,
+      "model_id": "xgboost_holdout_a"
+    },
+    "models/feature_schema.json": {
+      "sha256": "62672ca8d74cad29ce2437956f0fb9e0febc295ddef3ac6da6867ed1092c920a",
+      "size_bytes": 2205
+    }
+  },
+  "data_checks": {
+    "duplicate_academic_keys": 0,
+    "reference_identity_mismatches": 0,
+    "reference_feature_mismatches": 0
+  },
+  "model_checks": {
+    "n_checked": 8149,
+    "n_class_mismatches": 0,
+    "max_abs_score_error": 2.9802322387695312e-08
+  },
+  "source_bundle_id": "20261205T022241Z-c36dfd57",
+  "source_zip_sha256": "9c68da17e0fbf002199fcabddb6ce16097980462f1eb07789c3397c6866211bf",
+  "adapted_at": "2026-12-05T02:33:37.859261+00:00",
+  "runtime_python": "3.13.14",
+  "runtime_extra_dependencies": {
+    "dill": "0.4.1"
+  },
+  "adaptation": "Recovered native UBJSON Model from XGBoost snapshot; reserialized pipeline on Windows; no retraining"
+}

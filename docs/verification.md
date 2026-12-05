@@ -1,6 +1,6 @@
 # Verifikasi dashboard Streamlit
 
-Snapshot verifikasi 5 Desember 2026: Windows, Python 3.13.14, Streamlit 1.68.0, dan Plotly 7.2.0. Cara mereproduksi pemeriksaan tersedia pada [README](../README.md). Data/model tidak disertakan dalam repositori dan harus disiapkan sebelum menjalankan tes integrasi.
+Snapshot verifikasi 5 Desember 2026: Windows, Python 3.13.14, Streamlit 1.68.0, dan Plotly 7.2.0. Cara mereproduksi pemeriksaan tersedia pada [README](../README.md). Data/model yang diverifikasi disertakan dalam repositori pada `artifacts/current/`; tes integrasi menggunakannya secara langsung.
 
 ## Paket dan ketepatan hasil
 

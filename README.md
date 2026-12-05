@@ -4,11 +4,18 @@ Aplikasi Streamlit lokal untuk proyek Big Data Analytics. Empat halaman menyajik
 
 ## Isi repositori GitHub
 
-Repositori menyimpan source code, notebook ekspor, pengujian, konfigurasi, dan dokumentasi. Lingkungan Python, ZIP, data/model pada `artifacts/`, serta berkas sementara tidak diunggah. Setelah clone, siapkan lingkungan sesuai panduan di bawah dan salin paket Windows yang sudah diverifikasi ke `artifacts/current/`. Jika paket belum tersedia, ikuti [panduan notebook Colab](notebooks/README.md) untuk membuat paket baru, lalu ikuti petunjuk adaptasi Windows di bawah. Aplikasi dan tes integrasi memerlukan paket tersebut; clone saja belum menyertakan data/model.
+Repositori menyimpan source code, notebook ekspor, pengujian, konfigurasi, dokumentasi, serta **data dan model siap pakai di `artifacts/current/`**. Paket berisi 12 berkas dengan ukuran total sekitar 4,1 MB. Clone repo atau unduh ZIP repositori sudah menyertakan paket tersebut; tidak perlu mengunduh ZIP Colab atau melatih model lagi. Lingkungan Python dan berkas sementara tetap dikecualikan.
 
 ## Buka dashboard
 
-Setelah lingkungan Python dan paket data/model disiapkan, jalankan **Mulai Dashboard.cmd** dari folder proyek. Biarkan jendela terminalnya terbuka, lalu buka [dashboard lokal](http://127.0.0.1:8501/). Tutup server dengan Ctrl+C pada terminalnya. Jika port 8501 sedang dipakai oleh dashboard yang sudah berjalan, gunakan tab tersebut atau hentikan server lama terlebih dahulu.
+Panduan berikut untuk Windows. Clone repo atau unduh ZIP repositori lalu ekstrak. Pasang Python 3.13, buka PowerShell pada folder proyek, dan jalankan setup satu kali:
+
+```powershell
+py -3.13 -m venv .venv-dashboard
+.\.venv-dashboard\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Setelah setup selesai, klik dua kali **Mulai Dashboard.cmd**. Untuk penggunaan berikutnya cukup jalankan berkas itu. Biarkan jendela terminalnya terbuka, lalu buka [dashboard lokal](http://127.0.0.1:8501/). Tutup server dengan Ctrl+C pada terminalnya. Jika port 8501 sedang dipakai oleh dashboard yang sudah berjalan, gunakan tab tersebut atau hentikan server lama terlebih dahulu.
 
 Pilihan lewat PowerShell, dari folder proyek:
 
@@ -52,20 +59,20 @@ uv pip install --python .venv-dashboard/Scripts/python.exe -r requirements.txt
 
 Gunakan interpreter dari `.venv-dashboard` untuk menjalankan aplikasi agar versi dependensinya sesuai dengan model.
 
-Paket aktif harus berisi `manifest.json`, sembilan tabel di `data/`, dan model/skema di `models/`, langsung di dalam `artifacts/current/`. Jangan mencampurkan data dari satu run dengan model run lain. Jika mengganti paket, gunakan ID bundle baru dan mulai ulang aplikasi.
+Paket aktif sudah disertakan: `manifest.json`, sembilan tabel di `data/`, dan model/skema di `models/`, langsung di dalam `artifacts/current/`. Checksum paket dipertahankan oleh aturan `.gitattributes`. Jangan mencampurkan data dari satu run dengan model run lain. Jika mengganti paket, gunakan ID bundle baru dan mulai ulang aplikasi.
 
 ### Model Colab dan Windows
 
 Paket yang telah diuji berasal dari `dashboard_bundle_20261205T022241Z-c36dfd57.zip`. Snapshot XGBoost aslinya tidak bisa langsung dipulihkan pada Windows. Paket hasil adaptasi memiliki ID turunan berakhiran `-windows`; pipeline dipulihkan dari native Model dan diuji ulang pada seluruh 8.149 reference, tanpa pelatihan ulang.
 
-Untuk menyalin proyek ke laptop Windows lain, sertakan seluruh `artifacts/current/` yang sudah diadaptasi, beserta source code dan requirements. Jika hanya memiliki ZIP Colab asli yang sama, ekstrak ke `artifacts/current/`, simpan ZIP pada root proyek, pasang dependensi, lalu jalankan satu kali:
+Untuk pemakaian biasa, gunakan paket Windows yang sudah ada di repo; tidak perlu menjalankan adapter. [Notebook Colab](notebooks/README.md) diperlukan hanya jika ingin membuat paket baru. Jika mengganti paket dengan ZIP Colab asli, ekstrak ke `artifacts/current/`, simpan ZIP pada root proyek, pasang dependensi, lalu jalankan satu kali:
 
 ```powershell
 .\.venv-dashboard\Scripts\python.exe scripts/prepare_windows_bundle.py
 .\.venv-dashboard\Scripts\python.exe scripts/verify_bundle.py
 ```
 
-Adapter ini khusus snapshot XGBoost 3.4.1 yang telah diperiksa, bukan konverter model umum. Tidak perlu menjalankannya ulang pada paket `-windows`. Semua berkas model adalah hasil notebook kelompok sendiri; aplikasi tidak menyediakan unggahan model bebas.
+Adapter ini khusus snapshot XGBoost 3.4.1 yang telah diperiksa, bukan konverter model umum. Tidak perlu menjalankannya ulang pada paket `-windows`. Semua berkas model adalah hasil notebook kelompok sendiri; aplikasi tidak menyediakan unggahan model bebas. Paket yang dibagikan telah diuji pada Windows; sistem operasi lain belum diverifikasi.
 
 ## Pemeriksaan dan pengujian
 

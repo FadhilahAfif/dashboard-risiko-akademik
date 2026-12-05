@@ -1,0 +1,2 @@
+# Preserve exact artifact bytes so manifest checksums survive every checkout.
+artifacts/current/** -text whitespace=cr-at-eol

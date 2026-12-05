@@ -2,7 +2,8 @@
 .venv-dashboard/
 __pycache__/
 *.pyc
-artifacts/
+artifacts/*
+!artifacts/current/
 tmp/
 dashboard_bundle_*/
 *.zip
