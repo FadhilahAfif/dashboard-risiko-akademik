@@ -5,7 +5,7 @@ import platform
 from importlib.metadata import version
 from pathlib import Path
 
-import joblib
+import sys
 import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_score
@@ -13,6 +13,8 @@ from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_sco
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "artifacts/current"
+sys.path.insert(0, str(ROOT))
+from dashboard.prediction import load_model
 
 
 def main():
@@ -44,7 +46,7 @@ def main():
             raise ValueError(f"Jumlah baris tidak cocok: {name}")
     data_checks = helpers["validate_export_tables"](tables, schema)
 
-    model = joblib.load(BUNDLE / "models/model_pipeline.joblib")
+    model = load_model(BUNDLE, manifest["bundle_id"])
     reference = tables["prediction_reference"]
     features = reference[schema["feature_order"]]
     labels = model.predict(features)
@@ -73,7 +75,7 @@ def main():
             raise ValueError(f"Audit tidak cocok: {row.attribute}")
 
     report = dict(bundle_id=manifest["bundle_id"], source_bundle_id=manifest.get("source_bundle_id", manifest["bundle_id"]), status="passed",
-        local_python=platform.python_version(), training_python=manifest["python_version"],
+        local_python=platform.python_version(), local_os=platform.system(), training_python=manifest["python_version"],
         dependency_versions={name: version(name) for name in expected_versions},
         counts=manifest["counts"], data_checks=data_checks,
         academic_risk_count=int(gold.at_risk.sum()), unique_students=int(gold.id_student.nunique()),

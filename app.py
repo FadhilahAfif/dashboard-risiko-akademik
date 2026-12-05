@@ -2,7 +2,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Risiko akademik mahasiswa", page_icon="📊", layout="wide")
 st.markdown("""<style>
-.stMainBlockContainer{max-width:1440px;padding-top:2rem;padding-bottom:3rem}
+.stMainBlockContainer{max-width:1320px;padding-top:2rem;padding-bottom:3rem}
 h1{font-size:2rem!important;letter-spacing:-.025em}
 div[data-testid="stMetricValue"]{font-size:2rem}
 div[data-testid="stSidebar"] h2{font-size:1.1rem}

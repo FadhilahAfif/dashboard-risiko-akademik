@@ -15,9 +15,9 @@ class PageTests(unittest.TestCase):
         self.assertFalse(app.exception)
         return app
 
-    def test_overview_four_charts_and_empty_filter_reset(self):
+    def test_overview_six_charts_and_empty_filter_reset(self):
         app = self.app()
-        self.assertEqual(len(app.get("plotly_chart")), 4)
+        self.assertEqual(len(app.get("plotly_chart")), 6)
         self.assertEqual(app.metric[0].value, "32.593")
         app.multiselect(key="_filter_modules").set_value([]).run()
         self.assertFalse(app.exception)
@@ -38,7 +38,7 @@ class PageTests(unittest.TestCase):
         self.assertEqual(app.metric[0].value, "273")
         app.switch_page("app_pages/evaluasi.py").run()
         self.assertFalse(app.exception)
-        self.assertEqual(len(app.get("plotly_chart")), 3)
+        self.assertEqual(len(app.get("plotly_chart")), 7)
         app.switch_page("app_pages/ringkasan.py").run()
         self.assertEqual(app.metric[0].value, "748")
         source_text = next(item.value for item in app.markdown if "mahasiswa unik" in item.value)
@@ -68,10 +68,10 @@ class PageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             bundle = Path(folder) / "bundle"
             shutil.copytree(ROOT / "artifacts/current", bundle)
-            (bundle / "models/model_pipeline.joblib").unlink()
+            (bundle / "models/xgboost.ubj").unlink()
             with patch.object(ui, "BUNDLE_DIR", bundle):
                 app = self.app()
-                self.assertEqual(len(app.get("plotly_chart")), 4)
+                self.assertEqual(len(app.get("plotly_chart")), 6)
                 app.switch_page("app_pages/prediksi.py").run()
                 self.assertFalse(app.exception)
                 self.assertTrue(app.error)
@@ -109,6 +109,21 @@ class PageTests(unittest.TestCase):
                 text = " ".join(item.value for item in app.markdown)
                 self.assertIn("tidak tersedia", text)
                 self.assertNotIn("Log LMS seluruh sumber: 0", text)
+
+    def test_revision_sources_and_evaluation_controls(self):
+        app = self.app().switch_page("app_pages/eksplorasi.py").run()
+        self.assertEqual(len(app.get("plotly_chart")), 3)
+        for value in ["kelompok_usia", "tingkat_kemiskinan_wilayah"]:
+            app.selectbox(key="eda_group").select(value).run()
+            self.assertFalse(app.exception)
+        app.radio(key="source_choice").set_value("UCI").run()
+        self.assertEqual(len(app.get("plotly_chart")), 3)
+        app.switch_page("app_pages/evaluasi.py").run()
+        self.assertEqual([tab.label for tab in app.tabs], ["Performa", "Kesalahan prediksi", "Keadilan", "Pengaruh fitur"])
+        app.selectbox(key="gap_metric").select("recall").run()
+        app.selectbox(key="fairness_attribute").select("tingkat_kemiskinan_wilayah").run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.get("plotly_chart")), 7)
 
 
 if __name__ == "__main__":

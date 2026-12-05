@@ -4,7 +4,7 @@ Snapshot verifikasi 5 Desember 2026: Windows, Python 3.13.14, Streamlit 1.68.0, 
 
 ## Paket dan ketepatan hasil
 
-Paket `20261205T022241Z-c36dfd57-windows` berasal dari ekspor Colab `20261205T022241Z-c36dfd57`. Adaptasi memulihkan snapshot XGBoost Linux menjadi pipeline yang dapat dibaca Windows tanpa fit ulang. Checksum semua artefak diperiksa. Waktu ekspor sumber tercantum pada manifest.
+Paket `20261205T022241Z-c36dfd57-portable-v1` berasal dari ekspor Colab `20261205T022241Z-c36dfd57`. Paket memakai model XGBoost native UBJSON dan preprocessing sklearn terpisah, tanpa fit ulang. Checksum semua artefak diperiksa. Waktu ekspor sumber tercantum pada manifest.
 
 | Tabel | Baris |
 | --- | ---: |
@@ -22,7 +22,7 @@ Gold berisi 28.785 mahasiswa unik dan 17.208 catatan dengan hasil Fail/Withdrawn
 
 ## Pengujian otomatis
 
-Perintah `.venv-dashboard\Scripts\python.exe -m unittest discover -s tests -v` menghasilkan **37 tes lulus**, tanpa kegagalan atau skip.
+Perintah `.venv-dashboard\Scripts\python.exe -m unittest discover -s tests -v` menghasilkan **46 tes lulus**, tanpa kegagalan atau skip.
 
 | Area | Tes | Cakupan utama |
 | --- | ---: | --- |
@@ -31,7 +31,8 @@ Perintah `.venv-dashboard\Scripts\python.exe -m unittest discover -s tests -v` m
 | Metrik | 6 | Penyebut berbobot, mahasiswa tumpang tindih, filter, gap, nilai 0/-1, komposisi |
 | Grafik | 5 | Empat grafik utama, batas histogram, status, sumber tambahan, audit |
 | Prediksi | 7 | Dua belas fitur, validasi, kelas positif, versi, model hilang, seluruh reference asli |
-| UI AppTest | 6 | Navigasi, filter, sumber terpisah, submit/edit/reset, input tidak sah, metadata opsional |
+| UI AppTest | 7 | Navigasi, filter, sumber terpisah, submit/edit/reset, input tidak sah, metadata opsional |
+| Revisi analisis | 6 | Heatmap dan penyebut, nilai UCI, subkelompok, confusion matrix/ROC, bar pembayaran, kelayakan audit |
 
 Tes notebook memakai data kecil; verifikasi paket di atas memakai hasil ekspor run penuh Colab.
 
@@ -41,11 +42,17 @@ Histogram berisi 25.710 nilai valid, termasuk seluruh 244 nilai tepat 100. Jumla
 
 ## Cakupan visualisasi dan interaksi
 
-- Empat halaman dapat dibuka. Ringkasan menampilkan empat grafik berisi data; total sepuluh grafik tersedia melalui halaman lainnya.
+- Empat halaman dapat dibuka. Ringkasan menampilkan enam grafik berisi data; total dua puluh grafik tersedia melalui halaman lainnya.
 - Tampilan diperiksa pada lebar sekitar 1366px dan 390px. Kolom menjadi bertumpuk pada layar sempit; navigasi sidebar dapat dibuka.
 - Form prediksi diperiksa dengan data reference, perubahan fitur, submit, dan reset. Simulasi diberi label terpisah; reset memulihkan data asli dan membersihkan hasil.
-- UCI dan helpdesk memakai populasi masing-masing; evaluasi tetap mencakup kedua skenario. Filter OULAD tidak mengubah cakupan tersebut. Pengujian AppTest memeriksa 4.424 catatan UCI, 273 pengaduan, dan tiga grafik evaluasi setelah filter OULAD berubah.
+- UCI dan helpdesk memakai populasi masing-masing; evaluasi tetap mencakup kedua skenario. Filter OULAD tidak mengubah cakupan tersebut. Pengujian AppTest memeriksa 4.424 catatan UCI, 273 pengaduan, dan tujuh grafik evaluasi setelah filter OULAD berubah.
 - Sumber yang tidak tersedia diberi pesan; model yang hilang menghentikan prediksi tanpa menghalangi empat grafik analisis. Metadata sumber opsional yang tidak ada ditulis “tidak tersedia”.
+
+## Deployment
+
+Paket portable mempertahankan preprocessing dan kelas prediksi dari run asli. Hasil pemeriksaan Linux tersedia pada [laporan validasi deployment](cloud-validation.json).
+
+Dua tes tambahan memeriksa format model native, pemuatan preprocessing tanpa snapshot XGBoost, serta kegagalan yang jelas jika model native hilang. Total 46 tes lulus pada Windows dan Linux. Pada Linux, kelas dan skor seluruh reference identik dengan Colab; laporan tersedia pada [cloud-validation.json](cloud-validation.json).
 
 ## Batas interpretasi
 

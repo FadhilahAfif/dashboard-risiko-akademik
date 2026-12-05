@@ -20,6 +20,31 @@ def risk_by_module(gold):
     return result
 
 
+def risk_by_period(gold):
+    result = gold.groupby(["code_module", "code_presentation"], as_index=False).agg(
+        n_records=("at_risk", "size"), n_at_risk=("at_risk", "sum"))
+    result["pct_at_risk"] = result.n_at_risk / result.n_records * 100
+    return result
+
+
+def risk_by_group(gold, attribute):
+    result = gold.groupby(attribute, as_index=False, dropna=False).agg(
+        n_records=("at_risk", "size"), n_at_risk=("at_risk", "sum"))
+    result[attribute] = result[attribute].fillna("Tidak tersedia").astype(str)
+    result["pct_at_risk"] = result.n_at_risk / result.n_records * 100
+    return result
+
+
+def uci_semester_trend(uci):
+    rows = []
+    for status, frame in uci.groupby("Target", sort=True):
+        for semester, ordinal in [(1, "1st"), (2, "2nd")]:
+            values = frame[f"Curricular units {ordinal} sem (grade)"]
+            rows.append(dict(target=status, semester=semester, mean_grade=values.mean(),
+                             n_records=int(values.count())))
+    return pd.DataFrame(rows)
+
+
 def coverage_by_module(gold):
     result = gold.groupby("code_module", as_index=False).agg(n_records=("has_lms_activity", "size"), n_with_lms=("has_lms_activity", "sum"))
     result["pct_has_lms"] = result.n_with_lms / result.n_records * 100
