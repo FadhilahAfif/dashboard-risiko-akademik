@@ -65,7 +65,7 @@ Untuk penggunaan berikutnya, cukup jalankan `Mulai Dashboard.cmd`. Setup depende
 
 Gunakan repository `FadhilahAfif/dashboard-risiko-akademik`, branch `feat/dashboard-analysis-revision`, entrypoint `app.py`, dan Python **3.13** pada Advanced settings. Secrets aplikasi tidak diperlukan. Data, model, `requirements.txt`, dan `packages.txt` sudah disiapkan.
 
-Lihat [panduan deployment dan pemeriksaan prediksi](docs/community-cloud.md).
+Setelah deploy, periksa halaman Ringkasan dan jalankan satu prediksi untuk memastikan model berhasil dimuat.
 
 ## Data dan model
 
@@ -85,7 +85,7 @@ Catatan akademik memiliki granularitas **mahasiswa × mata kuliah × periode**. 
 
 Model demo menggunakan **XGBoost Test A**, dengan fitur pengamatan hingga hari ke-90. Kelas **1** berarti *Fail/Withdrawn*, sedangkan kelas **0** berarti *Pass/Distinction*.
 
-Paket yang disertakan memakai model native UBJSON beserta preprocessing terpisah, tanpa pelatihan ulang. ZIP Colab terpisah dan jutaan log mentah tidak diperlukan untuk menjalankan dashboard. Pengujian lingkungan deployment dijelaskan pada [panduan Community Cloud](docs/community-cloud.md).
+Paket yang disertakan memakai model native UBJSON beserta preprocessing terpisah, tanpa pelatihan ulang. ZIP Colab terpisah dan jutaan log mentah tidak diperlukan untuk menjalankan dashboard. Hasil pengujian Linux tersedia pada [laporan validasi deployment](docs/cloud-validation.json).
 
 ## Mencoba prediksi dan simulasi
 

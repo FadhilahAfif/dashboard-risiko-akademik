@@ -50,7 +50,7 @@ Histogram berisi 25.710 nilai valid, termasuk seluruh 244 nilai tepat 100. Jumla
 
 ## Deployment
 
-Paket portable mempertahankan preprocessing dan kelas prediksi dari run asli. Pemeriksaan deployment tersedia pada [panduan Community Cloud](community-cloud.md).
+Paket portable mempertahankan preprocessing dan kelas prediksi dari run asli. Hasil pemeriksaan Linux tersedia pada [laporan validasi deployment](cloud-validation.json).
 
 Dua tes tambahan memeriksa format model native, pemuatan preprocessing tanpa snapshot XGBoost, serta kegagalan yang jelas jika model native hilang. Total 46 tes lulus pada Windows dan Linux. Pada Linux, kelas dan skor seluruh reference identik dengan Colab; laporan tersedia pada [cloud-validation.json](cloud-validation.json).
 
