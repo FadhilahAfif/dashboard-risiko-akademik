@@ -10,3 +10,8 @@ dashboard_bundle_*/
 .env.*
 !.env.example
 .streamlit/secrets.toml
+
+# Catatan pengerjaan lokal
+docs/superpowers/
+docs/colab-progress.md
+docs/streamlit-progress.md

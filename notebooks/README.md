@@ -34,7 +34,7 @@ models/feature_schema.json
 
 Pipeline sudah mencakup preprocessing dan XGBoost Test A. Manifest menyimpan waktu ekspor, sumber, ukuran tabel, checksum, versi paket, dan hasil pemeriksaan model. Data tiga sumber tetap terpisah. Reference memakai identitas uji yang sama dengan split pelatihan dan label kelas positif Fail/Withdrawn.
 
-Pada tahap aplikasi nanti, isi ZIP diletakkan langsung di `artifacts/current/`. File `manifest.json`, folder `data/`, dan folder `models/` harus berada di dalam `current/`, tanpa satu lapisan folder bundle tambahan. Belum perlu melakukan ini sebelum dashboard dibuat.
+Untuk menjalankan dashboard, letakkan isi ZIP langsung di `artifacts/current/`. File `manifest.json`, folder `data/`, dan folder `models/` harus berada di dalam `current/`, tanpa satu lapisan folder bundle tambahan. Ikuti petunjuk adaptasi Windows pada [README proyek](../README.md) jika diperlukan.
 
 Grafik jurnal tetap tersimpan terpisah pada `/content/project_bigdata/grafik_jurnal_300dpi.zip`; file tersebut hanya berisi gambar, sehingga bukan pengganti ZIP dashboard. Jika diperlukan, unduh melalui panel Files Colab.
 
@@ -52,8 +52,8 @@ Sumber: [HigherEducation EWS Clean Final](https://colab.research.google.com/driv
 
 Analisis dan enam kelompok grafik dipertahankan. Salinan ini menambahkan identitas gabungan sebelum split, preprocessing tersendiri setiap model, ekspor tren per mahasiswa-minggu, audit XGBoost dengan hitungan kelompok, dan ZIP terverifikasi. Label kredit, biaya kuliah, serta ambang EOD diperjelas. Pengurutan catatan dan versi paket dapat mengubah angka dibanding output lama; dashboard akan memakai hasil run baru yang konsisten.
 
-## Status pemeriksaan 5 Desember 2026
+## Validasi hasil ekspor
 
-Struktur notebook versi 4 divalidasi, seluruh 13 sel kode diperiksa sintaksnya, dan delapan tes lokal lulus. Tes menggunakan data kecil, pipeline XGBoost asli, pemuatan ulang model, penulisan Parquet/CSV/ZIP, serta sel pelatihan tiga model pada dua skenario dengan data kecil. Semua output notebook yang dibagikan dikosongkan agar tidak menyamarkan hasil lokal sebagai hasil dataset penuh.
+Notebook disimpan tanpa output. Jalankan seluruh sel untuk menghasilkan hasil analisis dan paket dari satu run yang konsisten. Delapan tes ekspor lokal memeriksa format, sintaks, pipeline, Parquet/CSV/ZIP, serta pelatihan tiga model pada dua skenario menggunakan data kecil.
 
-Pengolahan Spark pada data penuh, pengunduhan dataset, enam kelompok grafik pada run baru, serta unduhan melalui browser Colab belum dijalankan di lingkungan Google Colab pada tahap ini. Langkah Run all di atas adalah verifikasi berikutnya. Notebook baru dianggap menghasilkan paket asli setelah pesan pemeriksaan ekspor muncul.
+Paket run penuh `20261205T022241Z-c36dfd57` telah diverifikasi dan diadaptasi untuk Windows tanpa pelatihan ulang. Seluruh 8.149 prediksi reference cocok kelas dengan hasil Colab. Lihat [hasil verifikasi](../docs/verification.md). Setiap run baru tetap harus lulus pemeriksaan ekspornya sendiri.

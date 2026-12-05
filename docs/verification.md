@@ -1,10 +1,10 @@
 # Verifikasi dashboard Streamlit
 
-Pemeriksaan selesai pada 5 Desember 2026 di Windows, Python 3.13.14, Streamlit 1.68.0, dan Plotly 7.2.0. Aplikasi lokal: http://127.0.0.1:8501/. Cara menjalankan ulang tersedia pada [README](../README.md).
+Snapshot verifikasi 5 Desember 2026: Windows, Python 3.13.14, Streamlit 1.68.0, dan Plotly 7.2.0. Cara mereproduksi pemeriksaan tersedia pada [README](../README.md). Data/model tidak disertakan dalam repositori dan harus disiapkan sebelum menjalankan tes integrasi.
 
 ## Paket dan ketepatan hasil
 
-Paket aktif `20261205T022241Z-c36dfd57-windows` berasal dari ZIP pengguna `20261205T022241Z-c36dfd57`. ZIP asli tidak diubah; adaptasi memulihkan snapshot XGBoost Linux menjadi pipeline yang dapat dibaca Windows tanpa fit ulang. Checksum semua artefak diperiksa. Waktu ekspor sumber tercantum pada manifest.
+Paket `20261205T022241Z-c36dfd57-windows` berasal dari ekspor Colab `20261205T022241Z-c36dfd57`. Adaptasi memulihkan snapshot XGBoost Linux menjadi pipeline yang dapat dibaca Windows tanpa fit ulang. Checksum semua artefak diperiksa. Waktu ekspor sumber tercantum pada manifest.
 
 | Tabel | Baris |
 | --- | ---: |
@@ -22,7 +22,7 @@ Gold berisi 28.785 mahasiswa unik dan 17.208 catatan dengan hasil Fail/Withdrawn
 
 ## Pengujian otomatis
 
-Perintah `.venv-dashboard\Scripts\python.exe -m unittest discover -s tests -v` menghasilkan **37 tes lulus**, tanpa kegagalan atau skip, dalam 10,369 detik.
+Perintah `.venv-dashboard\Scripts\python.exe -m unittest discover -s tests -v` menghasilkan **37 tes lulus**, tanpa kegagalan atau skip.
 
 | Area | Tes | Cakupan utama |
 | --- | ---: | --- |
@@ -33,27 +33,21 @@ Perintah `.venv-dashboard\Scripts\python.exe -m unittest discover -s tests -v` m
 | Prediksi | 7 | Dua belas fitur, validasi, kelas positif, versi, model hilang, seluruh reference asli |
 | UI AppTest | 6 | Navigasi, filter, sumber terpisah, submit/edit/reset, input tidak sah, metadata opsional |
 
-Tes notebook lokal memakai fixture kecil; pelaksanaan penuh Colab dilakukan pengguna dan hasil ZIP aslinya kemudian diverifikasi. Tidak ada klaim menjalankan ulang seluruh proses Colab di laptop.
+Tes notebook memakai data kecil; verifikasi paket di atas memakai hasil ekspor run penuh Colab.
 
-Pemeriksaan penerimaan tambahan mencocokkan hitungan UI untuk satu modul/periode, beberapa modul/periode, dan pilihan kosong terhadap agregasi sumber, lalu reset. ID paket baru menghasilkan objek model baru, sehingga cache model sebelumnya tidak dipakai. Aplikasi juga dicoba melalui AppTest dari working directory lain dan tetap menemukan artefak.
+Pemeriksaan tambahan mencocokkan hitungan UI untuk satu modul/periode, beberapa modul/periode, dan pilihan kosong terhadap agregasi sumber. Cache model diperiksa dengan ID paket baru; pemuatan artefak juga diperiksa dari working directory lain.
 
 Histogram berisi 25.710 nilai valid, termasuk seluruh 244 nilai tepat 100. Jumlah seluruh bin sama dengan jumlah nilai valid. Sebanyak 6.883 sentinel kosong dikeluarkan; nilai 0 tetap disertakan.
 
-## Pemeriksaan browser
+## Cakupan visualisasi dan interaksi
 
 - Empat halaman dapat dibuka. Ringkasan menampilkan empat grafik berisi data; total sepuluh grafik tersedia melalui halaman lainnya.
-- Lebar laptop sekitar 1366px dan layar sempit 390px diperiksa. Kolom menjadi bertumpuk pada layar sempit; navigasi sidebar dapat dibuka. Judul evaluasi yang terlalu panjang diringkas dan diperiksa ulang. Histogram dan boxplot final diperiksa setelah perbaikan batas bin.
-- Prediksi nyata untuk catatan `BBB|2013B|486391` menghasilkan skor risiko 23,1% dan kelas 0. Mengganti nilai asesmen dari 86,75 menjadi 20 lalu submit menghasilkan 96,0% dan kelas 1, berlabel simulasi. Reset memulihkan data asli dan membersihkan hasil.
+- Tampilan diperiksa pada lebar sekitar 1366px dan 390px. Kolom menjadi bertumpuk pada layar sempit; navigasi sidebar dapat dibuka.
+- Form prediksi diperiksa dengan data reference, perubahan fitur, submit, dan reset. Simulasi diberi label terpisah; reset memulihkan data asli dan membersihkan hasil.
 - UCI dan helpdesk memakai populasi masing-masing; evaluasi tetap mencakup kedua skenario. Filter OULAD tidak mengubah cakupan tersebut. Pengujian AppTest memeriksa 4.424 catatan UCI, 273 pengaduan, dan tiga grafik evaluasi setelah filter OULAD berubah.
 - Sumber yang tidak tersedia diberi pesan; model yang hilang menghentikan prediksi tanpa menghalangi empat grafik analisis. Metadata sumber opsional yang tidak ada ditulis “tidak tersedia”.
 
-## Waktu pada laptop ini
-
-Pengukuran satu proses AppTest, bukan waktu jaringan atau render browser: pemanggilan pertama 2,275 detik; rerun hangat 0,324 detik. Satu inferensi hangat 0,0078 detik. Sasaran rerun hangat di bawah 2 detik dan prediksi di bawah 1 detik terpenuhi. Angka ini bukan benchmark lintas perangkat.
-
-## Review dan batas hasil
-
-Review independen menemukan batas histogram nilai 100, jumlah mahasiswa unik pada rincian sumber yang belum mengikuti filter, metadata opsional yang dapat gagal atau terbaca sebagai nol, serta dokumen verifikasi yang belum tersedia. Semuanya ditangani; perbaikan perilaku disertai tes regresi yang gagal sebelum perbaikan dan lulus setelahnya. Tidak ada temuan yang sengaja ditunda.
+## Batas interpretasi
 
 Dashboard memenuhi bagian visualisasi minimal empat grafik melalui tren LMS, perbandingan mata kuliah, histogram, dan boxplot pada Ringkasan. Kartu angka serta form prediksi tidak dihitung sebagai grafik. Ini tidak menyatakan seluruh penugasan selesai: laporan jurnal dan pemeriksaan referensi tetap merupakan pekerjaan kelompok yang terpisah.
 

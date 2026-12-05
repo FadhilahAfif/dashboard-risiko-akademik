@@ -8,7 +8,7 @@ Repositori menyimpan source code, notebook ekspor, pengujian, konfigurasi, dan d
 
 ## Buka dashboard
 
-Pada laptop ini lingkungan dan paket sudah disiapkan. Jalankan **Mulai Dashboard.cmd** dari folder proyek. Biarkan jendela terminalnya terbuka, lalu buka [dashboard lokal](http://127.0.0.1:8501/). Tutup server dengan Ctrl+C pada terminalnya. Jika port 8501 sedang dipakai oleh dashboard yang sudah berjalan, gunakan tab tersebut atau hentikan server lama terlebih dahulu.
+Setelah lingkungan Python dan paket data/model disiapkan, jalankan **Mulai Dashboard.cmd** dari folder proyek. Biarkan jendela terminalnya terbuka, lalu buka [dashboard lokal](http://127.0.0.1:8501/). Tutup server dengan Ctrl+C pada terminalnya. Jika port 8501 sedang dipakai oleh dashboard yang sudah berjalan, gunakan tab tersebut atau hentikan server lama terlebih dahulu.
 
 Pilihan lewat PowerShell, dari folder proyek:
 
@@ -41,7 +41,7 @@ Hasil selalu menyebut masukan terakhir yang dikirim. Isian di dalam form yang be
 
 ## Menyiapkan lingkungan baru
 
-Gunakan Python 3.13. Lingkungan yang diuji pada laptop ini adalah Python 3.13.14 dengan versi dependensi model yang sama seperti Colab. File requirements.txt memasukkan constraints-model.txt, termasuk dill yang diperlukan snapshot Colab.
+Gunakan Python 3.13. Versi yang telah diuji adalah Python 3.13.14 dengan dependensi model yang sama seperti Colab. File requirements.txt memasukkan constraints-model.txt, termasuk dill yang diperlukan snapshot Colab.
 
 Jika uv tersedia, dari folder proyek:
 
@@ -50,13 +50,13 @@ uv venv --python 3.13 .venv-dashboard
 uv pip install --python .venv-dashboard/Scripts/python.exe -r requirements.txt
 ```
 
-Jangan menimpa lingkungan `.venv-dashboard` yang sudah berjalan hanya untuk mengikuti contoh setup. `.venv` lama adalah lingkungan authoring notebook dan memakai versi scikit-learn berbeda; jangan gunakan untuk menjalankan aplikasi ini.
+Gunakan interpreter dari `.venv-dashboard` untuk menjalankan aplikasi agar versi dependensinya sesuai dengan model.
 
 Paket aktif harus berisi `manifest.json`, sembilan tabel di `data/`, dan model/skema di `models/`, langsung di dalam `artifacts/current/`. Jangan mencampurkan data dari satu run dengan model run lain. Jika mengganti paket, gunakan ID bundle baru dan mulai ulang aplikasi.
 
 ### Model Colab dan Windows
 
-ZIP asli `dashboard_bundle_20261205T022241Z-c36dfd57.zip` disimpan tanpa perubahan. Snapshot XGBoost aslinya tidak bisa langsung dipulihkan pada Windows. Paket aktif memiliki ID turunan berakhiran `-windows`; pipeline dipulihkan dari native Model dan diuji ulang pada seluruh 8.149 reference, tanpa pelatihan ulang. Salinan hasil ekstrak asli ada di `artifacts/colab/`.
+Paket yang telah diuji berasal dari `dashboard_bundle_20261205T022241Z-c36dfd57.zip`. Snapshot XGBoost aslinya tidak bisa langsung dipulihkan pada Windows. Paket hasil adaptasi memiliki ID turunan berakhiran `-windows`; pipeline dipulihkan dari native Model dan diuji ulang pada seluruh 8.149 reference, tanpa pelatihan ulang.
 
 Untuk menyalin proyek ke laptop Windows lain, sertakan seluruh `artifacts/current/` yang sudah diadaptasi, beserta source code dan requirements. Jika hanya memiliki ZIP Colab asli yang sama, ekstrak ke `artifacts/current/`, simpan ZIP pada root proyek, pasang dependensi, lalu jalankan satu kali:
 
@@ -82,7 +82,7 @@ uv pip install --python .venv-dashboard/Scripts/python.exe -r requirements-dev.t
 .\.venv-dashboard\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Pemeriksaan tampilan dan catatan penerimaan ada pada `docs/verification.md`. Spec serta checklist implementasi disimpan pada `docs/superpowers/`.
+Hasil verifikasi dan cakupan pengujian ada pada [docs/verification.md](docs/verification.md).
 
 ## Alur presentasi
 
